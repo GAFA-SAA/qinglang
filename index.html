@@ -394,25 +394,45 @@ body { transition: background-color 650ms ease,color 550ms ease; }
 .map-views { display: inline-flex; gap: 2px; background: #96b1cd28; border-radius: 13px; padding: 3px; }
 .map-views button { border: 0; min-height: 31px; padding: 4px 9px; border-radius: 10px; color: var(--muted); background: transparent; font-size: 11px; font-weight: 740; }
 .map-views [aria-pressed=true] { background: var(--white); color: var(--ink); box-shadow: 0 3px 10px #1b42652c; }
-.model-map { perspective: 650px; aspect-ratio: 1104/740; background: radial-gradient(ellipse at 58% 48%,#e3edf9,#bdd3ec); }
-.model-plane { position: absolute; inset: 0; transform-origin: var(--focus-x,50%) var(--focus-y,48%); transform-style: preserve-3d; transition: transform 720ms var(--ease),transform-origin 650ms var(--ease); }
-.in-depth .model-plane { transform: translateY(10%) rotateX(41deg) rotateZ(var(--turn, -9deg)) scale(.9); }
-.model-map .site-map { position: absolute; inset: 0; object-fit: fill; border-radius: 16px; }
-.model-building { position: absolute; transform-style: preserve-3d; pointer-events: none; }
-.model-building span { position: absolute; opacity: 0; transition: transform 690ms var(--ease),opacity 320ms ease; }
-.model-roof { inset: 0; background: linear-gradient(140deg,#f7fcff,#bdd4eb); border: 1px solid #fff; }
-.model-front { left: 0; right: 0; bottom: 0; height: var(--roof); transform-origin: bottom; background: repeating-linear-gradient(#9bb9d9 0 10px,#91adcd 10px 12px); border: 1px solid #acc8e3; }
-.model-side { top: 0; bottom: 0; right: 0; width: var(--roof); transform-origin: right; background: #88a9cd; }
-.in-depth .model-building span { opacity: .96; }
+.model-map { isolation: isolate; aspect-ratio: 1104/740; background: radial-gradient(ellipse at 48% 34%,#edf7ff,#b8cfe1); }
+.model-plane { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 720ms var(--ease); }
+.in-depth .model-plane { transform: rotateX(var(--pitch,44deg)) rotateZ(var(--turn,0deg)) scale3d(var(--map-scale,.9),var(--map-scale,.9),var(--map-scale,.9)); }
+.model-map .site-map { position: absolute; inset: 0; object-fit: fill; border-radius: 16px; box-shadow: 0 8px 20px #31567838; }
+.model-building,.model-deck,.model-rack { position: absolute; transform-style: preserve-3d; pointer-events: none; }
+.model-building span,.model-deck,.model-rack { opacity: 0; transition: transform 720ms var(--ease),opacity 300ms ease; }
+.model-building span { position: absolute; }
+.in-depth .model-building span,.in-depth .model-deck,.in-depth .model-rack { opacity: 1; }
+.model-roof { inset: 0; background: linear-gradient(142deg,#f4fbff,#caddeb); border: 1px solid #edf7ff; box-shadow: inset 0 0 0 2px #7293ab38,inset 0 0 0 4px #ffffff80; }
+.model-roof b { display: grid; place-items: center; align-self: center; justify-self: center; min-width: 25px; padding: 2px 4px; background: #edf7fbbb; border: 1px solid #b7cddd; border-radius: 3px; }
+.model-front,.model-back,.model-side,.model-left {
+  background-color: #9bb8ca;
+  background-image: repeating-linear-gradient(90deg,transparent 0 4px,#a8c4d9 4px 6px),repeating-linear-gradient(0deg,#a4bfd2 0 2px,#6285a0 2px 4px,#add0e2 4px 6px);
+  backface-visibility: hidden;
+}
+.model-front,.model-back { left: 0; right: 0; height: var(--roof); }
+.model-side,.model-left { top: 0; bottom: 0; width: var(--roof); background-image: repeating-linear-gradient(0deg,transparent 0 4px,#a8c4d9 4px 6px),repeating-linear-gradient(90deg,#aac2d1 0 2px,#6b90aa 2px 4px,#b5d2df 4px 6px); }
+.model-front { bottom: 0; transform-origin: bottom; filter: brightness(.87); }
+.model-back { top: 0; transform-origin: top; }
+.model-side { right: 0; transform-origin: right; filter: brightness(.76); }
+.model-left { left: 0; transform-origin: left; }
 .in-depth .model-roof { transform: translateZ(var(--roof)); }
 .in-depth .model-front { transform: rotateX(-90deg); }
+.in-depth .model-back { transform: rotateX(90deg); }
 .in-depth .model-side { transform: rotateY(90deg); }
-.point-beacon { position: absolute; z-index: 5; width: 15px; height: 15px; border-radius: 50%; background: #3088d5; border: 2px solid #f8fcff; box-shadow: 0 0 0 6px #428fd94a; transform-style: preserve-3d; transform: translate(-50%,-50%); pointer-events: none; transition: left 650ms var(--ease),top 650ms var(--ease),transform 700ms var(--ease); }
-.point-beacon span { position: absolute; left: 50%; bottom: 8px; transform-origin: center bottom; transform: translate(-50%,-11px) scale(.94); border-radius: 10px; background: #1464ae; border: 1px solid #e2f3ff; color: white; padding: 5px 9px; font-size: 11px; font-weight: 820; opacity: 0; transition: transform 660ms var(--ease),opacity 260ms; }
-.point-beacon i { position: absolute; bottom: 3px; left: 5px; width: 2px; height: 26px; background: #5da9e9; opacity: 0; transform-origin: bottom; transition: opacity 290ms; }
-.in-depth .point-beacon { transform: translate(-50%,-50%) translateZ(12px); }
-.in-depth .point-beacon span { opacity: 1; transform: translate(-50%,-19px) rotateZ(calc(0deg - var(--turn))) rotateX(-36deg) scale(1.12); }
-.in-depth .point-beacon i { opacity: 1; transform: rotateX(-35deg); }
+.in-depth .model-left { transform: rotateY(-90deg); }
+.model-deck { border: 1px solid #6f9bb3; background: linear-gradient(180deg,#c3dbe5a0,#f0f6fa5e); transform: translateZ(1px); }
+.model-deck i { position: absolute; left: 0; right: 0; height: 4px; border-top: 1px solid #6594ae; background: repeating-linear-gradient(90deg,#6393ab 0 1px,transparent 1px 7px); }
+.model-deck i:first-child { top: 0; transform-origin: top; transform: rotateX(90deg); }
+.model-deck i:last-child { bottom: 0; transform-origin: bottom; transform: rotateX(-90deg); }
+.model-rack { width: 1.05%; height: 2.8%; transform: translate(-50%,-50%) translateZ(2px); }
+.model-rack i { position: absolute; inset: auto 0 50%; height: 50%; border: 1px solid var(--rack-color); background: repeating-linear-gradient(0deg,var(--rack-color) 0 1px,#f3fafba6 1px 2px); transform-origin: bottom; transform: rotateX(-48deg); }
+.model-rack i:last-child { top: 50%; bottom: auto; transform-origin: top; transform: rotateX(48deg); }
+.model-target { position: absolute; width: 0; height: 0; pointer-events: none; transition: left 720ms var(--ease),top 720ms var(--ease); }
+.point-beacon { position: absolute; left: 0; top: 0; z-index: 7; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #f8fcff; box-shadow: 0 0 0 4px #428fd964; transform: translate3d(calc(var(--pin-x,0px) - 50%),calc(var(--pin-y,0px) - 50%),0); pointer-events: none; }
+.point-beacon span { position: absolute; left: 50%; bottom: 24px; transform: translate(-50%,4px) scale(.94); border-radius: 9px; border: 1px solid #f6fcff; box-shadow: 0 3px 10px #15344b34; color: white; padding: 4px 8px; font-size: 11px; font-weight: 820; opacity: 0; transition: transform 330ms var(--ease),opacity 250ms ease; }
+.point-beacon i { position: absolute; bottom: 8px; left: 3px; width: 2px; height: 17px; background: var(--point-ink,#1464ae); box-shadow: 0 0 0 1px #f3fcff; opacity: 0; transition: opacity 250ms ease; }
+.in-depth .point-beacon span { opacity: 1; transform: translate(-50%,0); }
+.in-depth .point-beacon i { opacity: 1; }
 .in-depth .model-pin { opacity: .65; }
 .point-info { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--line); border-radius: 13px; padding: 9px; margin-bottom: 9px; color: var(--ink); }
 .point-info span { display: flex; gap: 5px; align-items: center; font-size: 12px; }.point-info svg { width: 16px; height: 16px; }.point-info small { color: var(--muted); font-size: 10px; }
@@ -461,14 +481,14 @@ body { transition: background-color 650ms ease,color 550ms ease; }
   const edgeAllowance = 0.2;
   const units = { A: { length: 1.578, width: 1.512 }, B: { length: 1.578, width: 1.228 }, C: { length: 1.578, width: 1.228 } };
   const zones = [
-    { id: 'A3-4', label: 'A3-4', cue: '四栋与三栋之间', x: [20, 31], y: [17, 33], turn: '8deg' },
-    { id: 'B2-3', label: 'B2-3', cue: '三栋与二栋之间', x: [48, 59], y: [46, 62], turn: '-9deg' }
+    { id: 'A3-4', label: 'A3-4', cue: '四栋与三栋之间', x: [20, 31], y: [17, 33], yaw: 14 },
+    { id: 'B2-3', label: 'B2-3', cue: '三栋与二栋之间', x: [48, 59], y: [46, 62], yaw: -14 }
   ];
   const buildings = [
-    { id: 'dorm-4', label: '四栋', x: [10, 86], y: [5, 17], roof: 10 },
-    { id: 'dorm-3', label: '三栋', x: [10, 86], y: [33, 46], roof: 10 },
-    { id: 'dorm-2', label: '二栋', x: [10, 86], y: [62, 75], roof: 10 },
-    { id: 'dorm-1', label: '一栋', x: [10, 86], y: [88, 99], roof: 10 }
+    { id: 'dorm-4', label: '四栋', x: [10, 86], y: [5, 17], roof: 7.4 },
+    { id: 'dorm-3', label: '三栋', x: [10, 86], y: [33, 46], roof: 7.4 },
+    { id: 'dorm-2', label: '二栋', x: [10, 86], y: [62, 75], roof: 7.4 },
+    { id: 'dorm-1', label: '一栋', x: [10, 86], y: [88, 99], roof: 7.4 }
   ];
   // Positions follow the nine marks in each plan, from left to right. Drawing units are percentages.
   const order = ['A', 'A', 'A', 'A', 'A', 'B', 'B', 'C', 'C'];
@@ -492,7 +512,50 @@ body { transition: background-color 650ms ease,color 550ms ease; }
     return `${floor} · ${zone.label} · ${zone.cue}`;
   }
   const mapPoint = (x, y) => ({ left: y, top: x });
-  return { name, floor, aisle, edgeAllowance, units, buildings, zones, bays, defaults, zoneFor, bayFor, restsAt, describe, mapPoint };
+  const mapRatio = 740 / 1104;
+  const radians = degrees => degrees * Math.PI / 180;
+  function hiddenFrom(bay, pitch, yaw, ratio = mapRatio) {
+    const turn = radians(yaw);
+    const rise = Math.tan(radians(pitch));
+    return buildings.some(block => {
+      // Walk the viewing ray from the bay to roof height, in plan coordinates.
+      const dx = block.roof * rise * Math.sin(turn);
+      const dy = block.roof * rise * Math.cos(turn) / ratio;
+      let near = 0;
+      let far = 1;
+      for (const [origin, step, range] of [[bay.y, dx, block.y], [bay.x, dy, block.x]]) {
+        const start = range[0] - .18;
+        const end = range[1] + .18;
+        if (Math.abs(step) < 1e-7) {
+          if (origin < start || origin > end) return false;
+          continue;
+        }
+        const a = (start - origin) / step;
+        const b = (end - origin) / step;
+        near = Math.max(near, Math.min(a, b));
+        far = Math.min(far, Math.max(a, b));
+        if (near > far) return false;
+      }
+      return true;
+    });
+  }
+  function cameraFor(bay, ratio = mapRatio) {
+    const preferred = zoneFor(bay.zone).yaw;
+    const pitch = 44;
+    const yaw = [preferred, -preferred, 0].find(angle => !hiddenFrom(bay, pitch, angle, ratio)) ?? 0;
+    const turn = radians(yaw);
+    const scale = Math.min(.95, .97 / (Math.cos(turn) + ratio * Math.abs(Math.sin(turn))));
+    return { pitch, yaw, scale };
+  }
+  function projectBay(bay, camera, ratio = mapRatio) {
+    const { pitch, yaw, scale } = camera;
+    const a = radians(yaw);
+    const x = bay.y - 50;
+    const y = (bay.x - 50) * ratio;
+    return { left: 50 + scale * (Math.cos(a) * x - Math.sin(a) * y),
+      top: 50 + scale * Math.cos(radians(pitch)) * (Math.sin(a) * x + Math.cos(a) * y) / ratio };
+  }
+  return { name, floor, aisle, edgeAllowance, units, buildings, zones, bays, defaults, zoneFor, bayFor, restsAt, describe, mapPoint, mapRatio, hiddenFrom, cameraFor, projectBay };
 });
 </script>
   <script>(function (factory) {
@@ -1111,15 +1174,17 @@ body { transition: background-color 650ms ease,color 550ms ease; }
     if (animate && changed) animateIn(content.querySelector('#recommendation > *'), 0, 4);
   }
   function map() {
-    const buildings = site.buildings.map(block => {
-      const a = site.mapPoint(block.x[0], block.y[0]);
-      const b = site.mapPoint(block.x[1], block.y[1]);
-      return `<div class="model-building" style="left:${a.left}%;top:${a.top}%;width:${b.left - a.left}%;height:${b.top - a.top}%;--roof:${(block.roof * 1.9).toFixed(1)}px"><span class="model-roof">${block.label}</span><span class="model-front"></span><span class="model-side"></span></div>`;
+    const box = part => `left:${part.y[0]}%;top:${part.x[0]}%;width:${part.y[1] - part.y[0]}%;height:${part.x[1] - part.x[0]}%`;
+    const buildings = site.buildings.map(block => `<div class="model-building" style="${box(block)};--roof:calc(var(--map-unit)*${block.roof})"><span class="model-roof"><b>${block.label}</b></span><span class="model-front"></span><span class="model-back"></span><span class="model-side"></span><span class="model-left"></span></div>`).join('');
+    const decks = site.zones.map(zone => `<div class="model-deck" style="${box(zone)}"><i></i><i></i></div>`).join('');
+    const racks = snapshot.racks.map(rack => {
+      const bay = site.bayFor(rack.bay);
+      return `<div class="model-rack" style="left:${bay.y}%;top:${bay.x}%;--rack-color:${rack.color}"><i></i><i></i></div>`;
     }).join('');
     return `${view.invite ? '' : heading('连廊定位', '广美大学城宿舍区 · 三楼')}
       <div id="map-focus"></div>
       <section class="card site-card"><div class="row"><strong>三楼点位示意</strong><div class="map-views" aria-label="地图视图"><button data-action="map-view" data-value="flat">平面</button><button data-action="map-view" data-value="depth">立体</button></div></div>
-      <div class="model-map"><div class="model-plane"><img class="site-map" src="${plan}" alt="四栋至一栋的三楼平面，标出 A3-4 和 B2-3 两处晾晒连廊" fetchpriority="high"><div class="zone-glow" aria-hidden="true"></div>${buildings}${site.zones.map(zone => `<button class="model-pin zone-pin" data-action="zone" data-value="${zone.id}" style="left:${(zone.y[0] + zone.y[1]) / 2}%;top:${zone.x[1] + 7}%">${zone.label}</button>`).join('')}<div class="point-beacon" aria-hidden="true"><i></i><span></span></div></div></div><div id="point-info" aria-live="polite"></div>
+      <div class="model-map"><div class="model-plane"><img class="site-map" src="${plan}" alt="四栋至一栋的三楼平面，标出 A3-4 和 B2-3 两处晾晒连廊" fetchpriority="high"><div class="zone-glow" aria-hidden="true"></div>${decks}${racks}${buildings}${site.zones.map(zone => `<button class="model-pin zone-pin" data-action="zone" data-value="${zone.id}" style="left:${(zone.y[0] + zone.y[1]) / 2}%;top:${zone.x[1] + 7}%">${zone.label}</button>`).join('')}<div class="model-target" aria-hidden="true"></div></div><div class="point-beacon" aria-hidden="true"><i></i><span></span></div></div><div id="point-info" aria-live="polite"></div>
       <div class="zone-tabs">${site.zones.map(zone => `<button class="rack-pill" data-action="zone" data-value="${zone.id}">${zone.label}<small>${zone.cue}</small></button>`).join('')}</div><div id="zone-detail"></div></section>
       <div id="rack-detail"></div><div id="move-panel"></div>
       <details class="card model-source"><summary>定位依据</summary><p class="subtle">点位按三楼设施布置图编号。场地图用于识别楼栋和架位，现场导航仍需实测坐标。</p></details>`;
@@ -1140,20 +1205,47 @@ body { transition: background-color 650ms ease,color 550ms ease; }
       return `<button class="bay-cell ${current === bay.id ? 'chosen' : ''}" data-action="move-target" data-value="${bay.id}" ${item.error ? 'disabled' : ''}><strong>${bay.id}</strong><small>${other ? `${other.id} ${other.locked ? '在用' : '交换'}` : '空泊位'}</small></button>`;
     }).join('')}</div>${check?.error ? `<p class="error">${check.error}</p>` : ''}${current && !check.error ? button(request.swap ? `锁定交换 ${request.swap}` : `锁定移至 ${current}`, 'move-stage', 'primary large') : ''}</section>`;
   }
+  function placeMapCamera(scene, bay, depth) {
+    const width = scene.clientWidth;
+    const height = scene.clientHeight;
+    if (!width || !height) return;
+    const key = `${bay.id}/${depth}/${width}/${height}/${motionOff()}`;
+    if (scene.cameraKey === key) return;
+    scene.cameraKey = key;
+    const camera = site.cameraFor(bay, height / width);
+    const anchor = scene.querySelector('.model-target');
+    const beacon = scene.querySelector('.point-beacon');
+    scene.style.setProperty('--map-unit', width / 100 + 'px');
+    scene.style.setProperty('--pitch', camera.pitch + 'deg');
+    scene.style.setProperty('--turn', camera.yaw + 'deg');
+    scene.style.setProperty('--map-scale', camera.scale);
+    scene.classList.toggle('in-depth', depth);
+    Object.assign(anchor.style, { left: bay.y + '%', top: bay.x + '%' });
+
+    // Keep the overlay attached to the projected bay throughout the CSS transition.
+    cancelAnimationFrame(scene.pinFrame);
+    const until = performance.now() + (motionOff() ? 0 : 800);
+    function track(now) {
+      if (!scene.isConnected) return;
+      const origin = scene.getBoundingClientRect();
+      const tip = anchor.getBoundingClientRect();
+      const x = tip.left - origin.left - scene.clientLeft;
+      const y = tip.top - origin.top - scene.clientTop;
+      beacon.style.setProperty('--pin-x', x + 'px');
+      beacon.style.setProperty('--pin-y', y + 'px');
+      if (now < until) scene.pinFrame = requestAnimationFrame(track);
+    }
+    track(performance.now());
+  }
   function syncMap(animate = false) {
     if (!content.querySelector('.model-map')) return;
     const rack = snapshot.racks.find(item => item.id === view.rack) || snapshot.racks[0];
     const zone = site.zoneFor(view.mapZone || rack.zone);
     const pointBay = site.bayFor(view.mapPoint) || site.bayFor(rack.bay);
     const pointZone = site.zoneFor(pointBay.zone);
-    const pointTarget = site.mapPoint(pointBay.x, pointBay.y);
     const scene = content.querySelector('.model-map');
-    scene.classList.toggle('in-depth', view.mapDepth);
-    scene.style.setProperty('--focus-x', `${pointTarget.left}%`);
-    scene.style.setProperty('--focus-y', `${pointTarget.top}%`);
-    scene.style.setProperty('--turn', pointZone.turn);
+    placeMapCamera(scene, pointBay, view.mapDepth);
     const beacon = scene.querySelector('.point-beacon');
-    Object.assign(beacon.style, { left: pointTarget.left + '%', top: pointTarget.top + '%' });
     const currentRack = snapshot.racks.find(item => item.bay === pointBay.id);
     beacon.style.setProperty('--point-ink', currentRack?.color || '#1464ae');
     setText('.point-beacon span', currentRack?.id || pointZone.label);
@@ -1439,7 +1531,11 @@ body { transition: background-color 650ms ease,color 550ms ease; }
     }
   }
   void start();
-  reducedMotion.addEventListener('change', () => { if (content.dataset.page === 'home') syncHome(); });
+  window.addEventListener('resize', () => { if (snapshot) syncMap(); });
+  reducedMotion.addEventListener('change', () => {
+    if (content.dataset.page === 'home') syncHome();
+    else if (snapshot) syncMap();
+  });
   setInterval(async () => {
     if (view.busy || document.hidden || view.invite || view.tab === 'scan' || document.activeElement?.matches('.invite-url')) return;
     try {
